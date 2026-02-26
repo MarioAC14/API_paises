@@ -1,0 +1,347 @@
+/* styles-paises.css - Hoja de estilo llamativa para el mashup de países */
+
+/* Importamos fuentes modernas de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@300;500;700&display=swap');
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    animation: gradientBG 15s ease infinite;
+    background-size: 400% 400%;
+}
+
+/* Animación del fondo gradiente */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Efecto de mapa mundial de fondo */
+body::before {
+    content: "🌎🌍🌏";
+    font-size: 200px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.1;
+    white-space: nowrap;
+    letter-spacing: 50px;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Tarjeta principal */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    width: 450px;
+    max-width: 100%;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+    animation: cardAppear 1s ease-out;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Animación de entrada de la tarjeta */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Contenedor de imágenes */
+.flag {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: all 0.5s ease;
+    position: relative;
+}
+
+/* Primera imagen (bandera) */
+.flag:first-of-type {
+    border-bottom: 4px solid transparent;
+    border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-image-slice: 1;
+    animation: flagWave 3s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes flagWave {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* Segunda imagen (escudo) */
+.flag:last-of-type {
+    max-height: 150px;
+    object-fit: contain;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 15px;
+    transition: all 0.5s ease;
+}
+
+.flag:last-of-type:hover {
+    transform: rotate(5deg) scale(1.1);
+    filter: drop-shadow(0 10px 20px rgba(247, 87, 108, 0.4));
+}
+
+/* Encabezado de la tarjeta */
+.card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header::before {
+    content: "🏳️🏴🏁🚩";
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 60px;
+    opacity: 0.2;
+    transform: rotate(15deg);
+}
+
+.card-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+    margin: 0;
+    position: relative;
+    z-index: 2;
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2); }
+    50% { text-shadow: 5px 5px 15px rgba(255, 255, 255, 0.5); }
+}
+
+/* Cuerpo de la tarjeta */
+.card-body {
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Lista de información */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+li:hover {
+    transform: translateX(10px) scale(1.02);
+    box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+li:hover strong {
+    color: #ffd700;
+}
+
+/* Efecto de brillo en hover */
+li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+li:hover::before {
+    left: 100%;
+}
+
+/* Estilo para las etiquetas strong */
+strong {
+    color: #667eea;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    min-width: 120px;
+    display: inline-block;
+}
+
+/* Efecto para los valores numéricos */
+li:nth-child(3) {
+    font-weight: 600;
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+}
+
+li:nth-child(3):hover {
+    background: linear-gradient(135deg, #fda085 0%, #f6d365 100%);
+}
+
+/* Decoración adicional */
+.card::after {
+    content: "🇲🇽";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 50px;
+    opacity: 0.1;
+    transform: rotate(-10deg);
+    transition: all 0.3s ease;
+}
+
+.card:hover::after {
+    opacity: 0.2;
+    transform: rotate(0deg) scale(1.2);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .card {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .card-header h2 {
+        font-size: 1.8em;
+    }
+    
+    li {
+        font-size: 0.9em;
+    }
+    
+    strong {
+        min-width: 100px;
+    }
+    
+    .flag:last-of-type {
+        max-height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    body::before {
+        font-size: 100px;
+        letter-spacing: 20px;
+    }
+    
+    .card-header h2 {
+        font-size: 1.5em;
+    }
+    
+    li {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    strong {
+        display: block;
+        margin-bottom: 5px;
+    }
+}
+
+/* Animación de carga para las imágenes */
+@keyframes imageLoad {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+img {
+    animation: imageLoad 0.8s ease-out;
+}
+
+/* Efecto especial para la bandera y el escudo */
+.flag:first-of-type {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+
+.flag:last-of-type {
+    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+    margin-top: -5px;
+}
+
+/* Tooltip personalizado para la población */
+li:nth-child(3):hover::after {
+    content: "👥 Habitantes";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    white-space: nowrap;
+    opacity: 0.9;
+    animation: tooltipAppear 0.3s ease;
+}
+
+@keyframes tooltipAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px);
+    }
+    to {
+        opacity: 0.9;
+        transform: translateX(-50%) translateY(0);
+    }
+}
